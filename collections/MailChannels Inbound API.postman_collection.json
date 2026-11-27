@@ -1,0 +1,591 @@
+{
+  "info": {
+    "_postman_id": "f5f79191-2632-4ea3-a23c-6d25ac1f516e",
+    "name": "MailChannels Inbound API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "3125128"
+  },
+  "item": [
+    {
+      "name": "Domains",
+      "item": [
+        {
+          "name": "List domains",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/domains",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "domains"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Provision domain",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"domain\": \"{{domain}}\",\r\n  \"subscription_handle\": \"{{subscription_handle}}\",\r\n  \"admins\": [\"{{email_admin}}\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/domains?overwrite=true",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "domains"
+              ],
+              "query": [
+                {
+                  "key": "overwrite",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove domain",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/domains/:domain",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "domains",
+                ":domain"
+              ],
+              "variable": [
+                {
+                  "key": "domain",
+                  "value": "{{domain}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fetch downstream addresses",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/domains/:domain/downstream-address",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "domains",
+                ":domain",
+                "downstream-address"
+              ],
+              "variable": [
+                {
+                  "key": "domain",
+                  "value": "{{domain}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set downstream addresses",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"records\": [\r\n        {\r\n            \"port\": 25,\r\n            \"priority\": 10,\r\n            \"target\": \"{{domain}}\",\r\n            \"weight\": 10\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/domains/:domain/downstream-address",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "domains",
+                ":domain",
+                "downstream-address"
+              ],
+              "variable": [
+                {
+                  "key": "domain",
+                  "value": "{{domain}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update API Key",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key_inbound}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"api_key\": \"{{api_key}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/domains/:domain/api-key",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "domains",
+                ":domain",
+                "api-key"
+              ],
+              "variable": [
+                {
+                  "key": "domain",
+                  "value": "{{domain}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Login Links",
+      "item": [
+        {
+          "name": "Bulk create login links",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"domains\": [\r\n    {\r\n        \"domain\": \"{{domain}}\"\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/domains/batch/login-link",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "domains",
+                "batch",
+                "login-link"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Login link",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/domains/:domain/login-link",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "domains",
+                ":domain",
+                "login-link"
+              ],
+              "variable": [
+                {
+                  "key": "domain",
+                  "value": "{{domain}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "Get a list of your subscriptions",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/subscriptions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "subscriptions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve the condition of the service",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Recipients",
+      "item": [
+        {
+          "name": "Create a recipient",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"list_entries\": {\r\n        \"safelist\": [\"safe@example.com\"],\r\n        \"blocklist\": [\"block@example.com\"]\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/users?email_address=test@{{domain}}&admin=false&filter=true",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "email_address",
+                  "value": "test@{{domain}}"
+                },
+                {
+                  "key": "admin",
+                  "value": "false"
+                },
+                {
+                  "key": "filter",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Lists",
+      "item": [
+        {
+          "name": "Add domain list entry",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"item\": \"23.83.212.2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/domains/:domain/lists/:listname",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "domains",
+                ":domain",
+                "lists",
+                ":listname"
+              ],
+              "variable": [
+                {
+                  "key": "domain",
+                  "value": "{{domain}}"
+                },
+                {
+                  "key": "listname",
+                  "value": "whitelist"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get recipient list entries",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/users/:email/lists/:listname",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "users",
+                ":email",
+                "lists",
+                ":listname"
+              ],
+              "variable": [
+                {
+                  "key": "email",
+                  "value": "test@{{domain}}"
+                },
+                {
+                  "key": "listname",
+                  "value": "safelist"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add item to recipient list",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"list_entries\": {\r\n        \"safelist\": [\"safe@example.com\"],\r\n        \"blocklist\": [\"block@example.com\"]\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/users/:email/lists/:listname",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "users",
+                ":email",
+                "lists",
+                ":listname"
+              ],
+              "variable": [
+                {
+                  "key": "email",
+                  "value": ""
+                },
+                {
+                  "key": "listname",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete item from recipient list",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/inbound/v1/users/:email/lists/:listname?item=name2@example.com",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "inbound",
+                "v1",
+                "users",
+                ":email",
+                "lists",
+                ":listname"
+              ],
+              "query": [
+                {
+                  "key": "item",
+                  "value": "name2@example.com"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "email",
+                  "value": "test@{{domain}}"
+                },
+                {
+                  "key": "listname",
+                  "value": "safelist"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "{{api_key_inbound}}",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      }
+    ]
+  }
+}

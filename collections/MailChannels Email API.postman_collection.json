@@ -1,0 +1,1709 @@
+{
+  "info": {
+    "_postman_id": "9c6148c5-affa-4dbf-9c7d-7067c5fabebe",
+    "name": "MailChannels Email API",
+    "description": "> `Email API 1.9.0` \n  \n\nMailChannels Email API sends your app's email, from password resets to receipts, through a simple REST API or SMTP, and tells you what happened to every message. When your users or AI agents start sending through your product, each one gets its own sub-account, so one bad sender never takes down the rest.\n\nSend transactional email over HTTP with MailChannels. Create an account at [https://dash.mailchannels.com](https://dash.mailchannels.com), create an API key with api scope, and configure Domain Lockdown and SPF for your sending domain. The domain must resolve with A or MX records. Before adding a payment method, recipients must be verified Users on your account. Keep the API key in your local environment; never publish a populated environment.\n\nQuickstarts: [Node.js](https://docs.mailchannels.com/email-api/javascript/quickstart), [Python](https://docs.mailchannels.com/email-api/python/quickstart), [PHP](https://docs.mailchannels.com/email-api/php/quickstart).\n\nRedirect following is disabled in the collection and each request; TLS certificate verification remains enabled. A redirect is an unexpected response, not permission to forward the API key or message to another endpoint.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "3125128"
+  },
+  "item": [
+    {
+      "name": "Emails",
+      "item": [
+        {
+          "name": "Send an Email",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"personalizations\": [{\r\n        \"to\": [{ \"email\": \"{{email_to}}\" }],\r\n        \"dkim_domain\": \"{{dkim_domain}}\",\r\n        \"dkim_private_key\": \"{{dkim_private_key}}\",\r\n        \"dkim_selector\": \"{{dkim_selector}}\"\r\n    }],\r\n    \"from\": { \"email\": \"{{email_from}}\", \"name\": \"Test Name\" },\r\n    \"subject\": \"Testing test send\",\r\n    \"content\": [{\r\n        \"type\": \"text/html\",\r\n        \"value\": \"This is the send content test\"\r\n    }]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/send",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "send"
+              ],
+              "query": [
+                {
+                  "key": "dry-run",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send an Email Asynchronously",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"personalizations\": [{\r\n        \"to\": [{ \"email\": \"{{email_to}}\" }],\r\n        \"dkim_domain\": \"{{dkim_domain}}\",\r\n        \"dkim_private_key\": \"{{dkim_private_key}}\",\r\n        \"dkim_selector\": \"{{dkim_selector}}\"\r\n    }],\r\n    \"from\": { \"email\": \"{{email_from}}\", \"name\": \"Test Name\" },\r\n    \"subject\": \"Testing test send\",\r\n    \"content\": [{\r\n        \"type\": \"text/html\",\r\n        \"value\": \"This is the send content test\"\r\n    }]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/send-async",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "send-async"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Send transactional emails"
+    },
+    {
+      "name": "DKIM",
+      "item": [
+        {
+          "name": "DKIM, SPF & Domain Lockdown Check",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"dkim_settings\": [\r\n    {\r\n      \"dkim_domain\": \"{{dkim_domain}}\",\r\n      \"dkim_private_key\": \"{{dkim_private_key}}\",\r\n      \"dkim_selector\": \"{{dkim_selector}}\"\r\n    }\r\n  ],\r\n  \"domain\": \"{{domain}}\",\r\n  \"envelope_from_domain\": \"{{envelope_from_domain}}\",\r\n  \"sender_id\": \"{{sender_id}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/check-domain",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "check-domain"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve DKIM Keys",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/domains/:domain/dkim-keys?include_dns_record=true",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "domains",
+                ":domain",
+                "dkim-keys"
+              ],
+              "query": [
+                {
+                  "key": "include_dns_record",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "domain",
+                  "value": "{{dkim_domain}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create DKIM Key Pair",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"algorithm\": \"rsa\",\r\n  \"key_length\": 2048,\r\n  \"selector\": \"mailchannels_test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/domains/:domain/dkim-keys",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "domains",
+                ":domain",
+                "dkim-keys"
+              ],
+              "variable": [
+                {
+                  "key": "domain",
+                  "value": "{{dkim_domain}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update DKIM Key Status",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"retired\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/domains/:domain/dkim-keys/:selector",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "domains",
+                ":domain",
+                "dkim-keys",
+                ":selector"
+              ],
+              "variable": [
+                {
+                  "key": "domain",
+                  "value": "{{dkim_domain}}"
+                },
+                {
+                  "key": "selector",
+                  "value": "{{dkim_selector}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rotate DKIM Key Pair",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/domains/:domain/dkim-keys/:selector/rotate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "domains",
+                ":domain",
+                "dkim-keys",
+                ":selector",
+                "rotate"
+              ],
+              "variable": [
+                {
+                  "key": "domain",
+                  "value": "{{dkim_domain}}"
+                },
+                {
+                  "key": "selector",
+                  "value": "{{dkim_selector}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Check a domain's email authentication and manage DKIM keys for secure email delivery"
+    },
+    {
+      "name": "Custom Tracking",
+      "item": [
+        {
+          "name": "Register Custom Tracking Domain",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"hostname\": \"click.example.com\",\r\n  \"name\": \"clickdemo\",\r\n  \"scope\": \"click\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/custom-tracking-domains",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "custom-tracking-domains"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve Custom Tracking Domains",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/custom-tracking-domains",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "custom-tracking-domains"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Custom Tracking Domain",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"clickdemo\",\r\n    \"status\": \"active\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/custom-tracking-domains/:hostname/:scope",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "custom-tracking-domains",
+                ":hostname",
+                ":scope"
+              ],
+              "variable": [
+                {
+                  "key": "hostname",
+                  "value": "click.example.com"
+                },
+                {
+                  "key": "scope",
+                  "value": "click"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Custom Tracking Domain",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/custom-tracking-domains/:hostname/:scope",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "custom-tracking-domains",
+                ":hostname",
+                ":scope"
+              ],
+              "variable": [
+                {
+                  "key": "hostname",
+                  "value": "click.example.com"
+                },
+                {
+                  "key": "scope",
+                  "value": "click"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sub-accounts",
+      "item": [
+        {
+          "name": "API Keys",
+          "item": [
+            {
+              "name": "Create API Key",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/api-key",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "api-key"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "validhandle123"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create Sub-account API Key",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/api-key",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "api-key"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "validhandle123"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List API Keys",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/api-key",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "api-key"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "validhandle123"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Retrieve Sub-account API Keys",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/api-key",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "api-key"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "validhandle123"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Sub-account API Key",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/api-key/:id",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "api-key",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "acme"
+                    },
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "SMTP Passwords",
+          "item": [
+            {
+              "name": "Create SMTP Password",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/smtp-password",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "smtp-password"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "validhandle123"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create Sub-account SMTP Password",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/smtp-password",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "smtp-password"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "validhandle123"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List SMTP Passwords",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/smtp-password",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "smtp-password"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "validhandle123"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Retrieve Sub-account SMTP Passwords",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/smtp-password",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "smtp-password"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "validhandle123"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Sub-account SMTP Password",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/smtp-password/:id",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "smtp-password",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "acme"
+                    },
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Limits",
+          "item": [
+            {
+              "name": "Set Sub-account Limit",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"sends\": 0\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/limit",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "limit"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "acme"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Retrieve Sub-account Limit",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/limit",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "limit"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "acme"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Sub-account Limit",
+              "protocolProfileBehavior": {
+                "strictSSL": true,
+                "followRedirects": false
+              },
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/limit",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "limit"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "acme"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "List Sub-accounts",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/sub-account",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "sub-account"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Sub-account",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"company_name\": \"Acme Corporation\",\r\n    \"handle\": \"acme\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/sub-account",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "sub-account"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Sub-account",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/sub-account/:handle",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "sub-account",
+                ":handle"
+              ],
+              "variable": [
+                {
+                  "key": "handle",
+                  "value": "validhandle123"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Activate Sub-account",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/sub-account/:handle/activate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "sub-account",
+                ":handle",
+                "activate"
+              ],
+              "variable": [
+                {
+                  "key": "handle",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve Sub-account Usage Stats",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/sub-account/:handle/usage",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "sub-account",
+                ":handle",
+                "usage"
+              ],
+              "variable": [
+                {
+                  "key": "handle",
+                  "value": "acme"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Metrics",
+      "item": [
+        {
+          "name": "Retrieve Engagement Metrics",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/metrics/engagement",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "metrics",
+                "engagement"
+              ],
+              "query": [
+                {
+                  "key": "start_time",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "end_time",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "campaign_id",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "interval",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve Performance Metrics",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/metrics/performance",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "metrics",
+                "performance"
+              ],
+              "query": [
+                {
+                  "key": "start_time",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "end_time",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "campaign_id",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "interval",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve Recipient Behaviour Metrics",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/metrics/recipient-behaviour",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "metrics",
+                "recipient-behaviour"
+              ],
+              "query": [
+                {
+                  "key": "start_time",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "end_time",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "campaign_id",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "interval",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve Volume Metrics",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/metrics/volume",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "metrics",
+                "volume"
+              ],
+              "query": [
+                {
+                  "key": "start_time",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "end_time",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "campaign_id",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "interval",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve Sender Metrics",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/metrics/senders/:sender_type",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "metrics",
+                "senders",
+                ":sender_type"
+              ],
+              "variable": [
+                {
+                  "key": "sender_type",
+                  "value": "campaigns"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Suppressions",
+      "item": [
+        {
+          "name": "Create Suppression Entries",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"add_to_sub_accounts\": false,\r\n  \"suppression_entries\": [\r\n    {\r\n      \"notes\": \"string\",\r\n      \"recipient\": \"name@example.com\"\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/suppression-list",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "suppression-list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Suppression Entry",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"add_to_sub_accounts\": false,\r\n  \"suppression_entries\": [\r\n    {\r\n      \"notes\": \"string\",\r\n      \"recipient\": \"test@{{domain}}\",\r\n      \"suppression_types\": [\r\n        \"transactional\"\r\n      ]\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/suppression-list/recipients/:recipient",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "suppression-list",
+                "recipients",
+                ":recipient"
+              ],
+              "query": [
+                {
+                  "key": "source",
+                  "value": "unsubscribe_link",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "recipient",
+                  "value": "name@example.com"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve Suppression List",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/suppression-list",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "suppression-list"
+              ],
+              "query": [
+                {
+                  "key": "recipient",
+                  "value": "name@example.com",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Usage",
+      "item": [
+        {
+          "name": "Retrieve Usage Stats",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "test"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/usage",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "usage"
+              ],
+              "query": [
+                {
+                  "key": "start_time",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "end_time",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "campaign_id",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "interval",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "item": [
+        {
+          "name": "Enroll Webhook",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"failure_threshold\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/webhook?endpoint={{webhook_url}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "webhook"
+              ],
+              "query": [
+                {
+                  "key": "endpoint",
+                  "value": "{{webhook_url}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validate Enrolled Webhook",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/webhook/validate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "webhook",
+                "validate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Webhooks",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/webhook",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "webhook"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Webhooks",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/webhook",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "webhook"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Webhook Settings",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"failure_threshold\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tx/v1/webhook?endpoint={{webhook_url}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "webhook"
+              ],
+              "query": [
+                {
+                  "key": "endpoint",
+                  "value": "{{webhook_url}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Webhook Failure Threshold",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/webhook/failure-threshold?endpoint={{webhook_url}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "webhook",
+                "failure-threshold"
+              ],
+              "query": [
+                {
+                  "key": "endpoint",
+                  "value": "{{webhook_url}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Signing Key",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/webhook/public-key?id=mckey",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "webhook",
+                "public-key"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "mckey"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve Webhook Batches",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/webhook-batch?statuses=2xx",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "webhook-batch"
+              ],
+              "query": [
+                {
+                  "key": "statuses",
+                  "value": "2xx"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Resend Events",
+          "protocolProfileBehavior": {
+            "strictSSL": true,
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tx/v1/webhook-batch/:batch_id/resend",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tx",
+                "v1",
+                "webhook-batch",
+                ":batch_id",
+                "resend"
+              ],
+              "variable": [
+                {
+                  "key": "batch_id",
+                  "value": "1464145"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "{{api_key}}",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      }
+    ]
+  }
+}
