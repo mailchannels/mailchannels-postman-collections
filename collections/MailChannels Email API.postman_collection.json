@@ -21,7 +21,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"personalizations\": [{\r\n        \"to\": [{ \"email\": \"{{email_to}}\" }],\r\n        \"dkim_domain\": \"{{dkim_domain}}\",\r\n        \"dkim_private_key\": \"{{dkim_private_key}}\",\r\n        \"dkim_selector\": \"{{dkim_selector}}\"\r\n    }],\r\n    \"from\": { \"email\": \"{{email_from}}\", \"name\": \"Test Name\" },\r\n    \"subject\": \"Testing test send\",\r\n    \"content\": [{\r\n        \"type\": \"text/html\",\r\n        \"value\": \"This is the send content test\"\r\n    }]\r\n}",
+              "raw": "{\r\n  \"personalizations\": [\r\n    {\r\n      \"to\": [\r\n        {\r\n          \"email\": \"{{email_to}}\"\r\n        }\r\n      ],\r\n      \"dkim_domain\": \"{{dkim_domain}}\",\r\n      \"dkim_private_key\": \"{{dkim_private_key}}\",\r\n      \"dkim_selector\": \"{{dkim_selector}}\"\r\n    }\r\n  ],\r\n  \"from\": {\r\n    \"email\": \"{{email_from}}\",\r\n    \"name\": \"Acme\"\r\n  },\r\n  \"subject\": \"Email sending from Postman\",\r\n  \"content\": [\r\n    {\r\n      \"type\": \"text/html\",\r\n      \"value\": \"<p>Hello from Postman</p>\"\r\n    }\r\n  ]\r\n}\r\n",
               "options": {
                 "raw": {
                   "language": "json"
@@ -47,7 +47,105 @@
               ]
             }
           },
-          "response": []
+          "response": [
+            {
+              "name": "200 OK (Dry run)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"personalizations\": [\r\n    {\r\n      \"to\": [\r\n        {\r\n          \"email\": \"<string>\"\r\n        }\r\n      ],\r\n      \"dkim_domain\": \"<string>\",\r\n      \"dkim_private_key\": \"<string>\",\r\n      \"dkim_selector\": \"<string>\"\r\n    }\r\n  ],\r\n  \"from\": {\r\n    \"email\": \"<string>\",\r\n    \"name\": \"<string>\"\r\n  },\r\n  \"subject\": \"<string>\",\r\n  \"content\": [\r\n    {\r\n      \"type\": \"text/html\",\r\n      \"value\": \"<string>\"\r\n    }\r\n  ]\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/send?dry-run=true",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "send"
+                  ],
+                  "query": [
+                    {
+                      "key": "dry-run",
+                      "value": "true"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "202"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=UTF-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"data\": [\n        \"<string>\"\n    ]\n}"
+            },
+            {
+              "name": "202 Accepted",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"personalizations\": [\r\n    {\r\n      \"to\": [\r\n        {\r\n          \"email\": \"<string>\"\r\n        }\r\n      ],\r\n      \"dkim_domain\": \"<string>\",\r\n      \"dkim_private_key\": \"<string>\",\r\n      \"dkim_selector\": \"<string>\"\r\n    }\r\n  ],\r\n  \"from\": {\r\n    \"email\": \"<string>\",\r\n    \"name\": \"<string>\"\r\n  },\r\n  \"subject\": \"<string>\",\r\n  \"content\": [\r\n    {\r\n      \"type\": \"text/html\",\r\n      \"value\": \"<string>\"\r\n    }\r\n  ]\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/send",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "send"
+                  ],
+                  "query": [
+                    {
+                      "key": "dry-run",
+                      "value": "true",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "202"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=UTF-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"request_id\": \"<string>\",\n  \"results\": [\n    {\n      \"index\": 0,\n      \"message_id\": \"<string>\",\n      \"status\": \"sent\"\n    }\n  ]\n}"
+            }
+          ]
         },
         {
           "name": "Send an Email Asynchronously",
@@ -60,7 +158,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"personalizations\": [{\r\n        \"to\": [{ \"email\": \"{{email_to}}\" }],\r\n        \"dkim_domain\": \"{{dkim_domain}}\",\r\n        \"dkim_private_key\": \"{{dkim_private_key}}\",\r\n        \"dkim_selector\": \"{{dkim_selector}}\"\r\n    }],\r\n    \"from\": { \"email\": \"{{email_from}}\", \"name\": \"Test Name\" },\r\n    \"subject\": \"Testing test send\",\r\n    \"content\": [{\r\n        \"type\": \"text/html\",\r\n        \"value\": \"This is the send content test\"\r\n    }]\r\n}",
+              "raw": "{\r\n  \"personalizations\": [\r\n    {\r\n      \"to\": [\r\n        {\r\n          \"email\": \"{{email_to}}\"\r\n        }\r\n      ],\r\n      \"dkim_domain\": \"{{dkim_domain}}\",\r\n      \"dkim_private_key\": \"{{dkim_private_key}}\",\r\n      \"dkim_selector\": \"{{dkim_selector}}\"\r\n    }\r\n  ],\r\n  \"from\": {\r\n    \"email\": \"{{email_from}}\",\r\n    \"name\": \"Acme\"\r\n  },\r\n  \"subject\": \"Email sending from Postman\",\r\n  \"content\": [\r\n    {\r\n      \"type\": \"text/html\",\r\n      \"value\": \"<p>Hello from Postman</p>\"\r\n    }\r\n  ]\r\n}\r\n",
               "options": {
                 "raw": {
                   "language": "json"
@@ -79,7 +177,50 @@
               ]
             }
           },
-          "response": []
+          "response": [
+            {
+              "name": "202 Accepted",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"personalizations\": [\r\n    {\r\n      \"to\": [\r\n        {\r\n          \"email\": \"<string>\"\r\n        }\r\n      ],\r\n      \"dkim_domain\": \"<string>\",\r\n      \"dkim_private_key\": \"<string>\",\r\n      \"dkim_selector\": \"<string>\"\r\n    }\r\n  ],\r\n  \"from\": {\r\n    \"email\": \"<string>\",\r\n    \"name\": \"<string>\"\r\n  },\r\n  \"subject\": \"<string>\",\r\n  \"content\": [\r\n    {\r\n      \"type\": \"text/html\",\r\n      \"value\": \"<string>\"\r\n    }\r\n  ]\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/send-async",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "send-async"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "202"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=UTF-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"request_id\": \"<string>\",\n  \"queued_at\": \"2026-11-29T17:18:32.096727597Z\"\n}"
+            }
+          ]
         }
       ],
       "description": "Send transactional emails"
