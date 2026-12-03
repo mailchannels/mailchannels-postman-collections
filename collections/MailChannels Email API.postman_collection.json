@@ -1,10 +1,11 @@
 {
   "info": {
-    "_postman_id": "9c6148c5-affa-4dbf-9c7d-7067c5fabebe",
+    "_postman_id": "df8e3f26-d710-4ed8-a164-9c13fd2bbb3a",
     "name": "MailChannels Email API",
     "description": "> `Email API 1.9.0` \n  \n\nMailChannels Email API sends your app's email, from password resets to receipts, through a simple REST API or SMTP, and tells you what happened to every message. When your users or AI agents start sending through your product, each one gets its own sub-account, so one bad sender never takes down the rest.\n\nSend transactional email over HTTP with MailChannels. Create an account at [https://dash.mailchannels.com](https://dash.mailchannels.com), create an API key with api scope, and configure Domain Lockdown and SPF for your sending domain. The domain must resolve with A or MX records. Before adding a payment method, recipients must be verified Users on your account. Keep the API key in your local environment; never publish a populated environment.\n\nQuickstarts: [Node.js](https://docs.mailchannels.com/email-api/javascript/quickstart), [Python](https://docs.mailchannels.com/email-api/python/quickstart), [PHP](https://docs.mailchannels.com/email-api/php/quickstart).\n\nRedirect following is disabled in the collection and each request; TLS certificate verification remains enabled. A redirect is an unexpected response, not permission to forward the API key or message to another endpoint.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "3125128"
+    "_exporter_id": "59124068",
+    "_collection_link": "https://go.postman.co/collection/59124068-df8e3f26-d710-4ed8-a164-9c13fd2bbb3a?source=collection_link"
   },
   "item": [
     {
@@ -568,13 +569,13 @@
           "name": "API Keys",
           "item": [
             {
-              "name": "Create API Key",
+              "name": "Retrieve Sub-account API Keys",
               "protocolProfileBehavior": {
-                "strictSSL": true,
-                "followRedirects": false
+                "followRedirects": false,
+                "strictSSL": true
               },
               "request": {
-                "method": "POST",
+                "method": "GET",
                 "header": [],
                 "url": {
                   "raw": "{{base_url}}/tx/v1/sub-account/:handle/api-key",
@@ -591,7 +592,7 @@
                   "variable": [
                     {
                       "key": "handle",
-                      "value": "validhandle123"
+                      "value": "acme"
                     }
                   ]
                 }
@@ -601,8 +602,8 @@
             {
               "name": "Create Sub-account API Key",
               "protocolProfileBehavior": {
-                "strictSSL": true,
-                "followRedirects": false
+                "followRedirects": false,
+                "strictSSL": true
               },
               "request": {
                 "method": "POST",
@@ -622,69 +623,7 @@
                   "variable": [
                     {
                       "key": "handle",
-                      "value": "validhandle123"
-                    }
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "List API Keys",
-              "protocolProfileBehavior": {
-                "strictSSL": true,
-                "followRedirects": false
-              },
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/api-key",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "tx",
-                    "v1",
-                    "sub-account",
-                    ":handle",
-                    "api-key"
-                  ],
-                  "variable": [
-                    {
-                      "key": "handle",
-                      "value": "validhandle123"
-                    }
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Retrieve Sub-account API Keys",
-              "protocolProfileBehavior": {
-                "strictSSL": true,
-                "followRedirects": false
-              },
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/api-key",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "tx",
-                    "v1",
-                    "sub-account",
-                    ":handle",
-                    "api-key"
-                  ],
-                  "variable": [
-                    {
-                      "key": "handle",
-                      "value": "validhandle123"
+                      "value": "acme"
                     }
                   ]
                 }
@@ -694,12 +633,53 @@
             {
               "name": "Delete Sub-account API Key",
               "protocolProfileBehavior": {
-                "strictSSL": true,
-                "followRedirects": false
+                "followRedirects": false,
+                "strictSSL": true
               },
               "request": {
                 "method": "DELETE",
                 "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/api-key/:id",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tx",
+                    "v1",
+                    "sub-account",
+                    ":handle",
+                    "api-key",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "handle",
+                      "value": "acme"
+                    },
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Sub-account API Key",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"enabled\": false\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
                 "url": {
                   "raw": "{{base_url}}/tx/v1/sub-account/:handle/api-key/:id",
                   "host": [
@@ -733,41 +713,10 @@
           "name": "SMTP Passwords",
           "item": [
             {
-              "name": "Create SMTP Password",
-              "protocolProfileBehavior": {
-                "strictSSL": true,
-                "followRedirects": false
-              },
-              "request": {
-                "method": "POST",
-                "header": [],
-                "url": {
-                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/smtp-password",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "tx",
-                    "v1",
-                    "sub-account",
-                    ":handle",
-                    "smtp-password"
-                  ],
-                  "variable": [
-                    {
-                      "key": "handle",
-                      "value": "validhandle123"
-                    }
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
               "name": "Create Sub-account SMTP Password",
               "protocolProfileBehavior": {
-                "strictSSL": true,
-                "followRedirects": false
+                "followRedirects": false,
+                "strictSSL": true
               },
               "request": {
                 "method": "POST",
@@ -787,38 +736,7 @@
                   "variable": [
                     {
                       "key": "handle",
-                      "value": "validhandle123"
-                    }
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "List SMTP Passwords",
-              "protocolProfileBehavior": {
-                "strictSSL": true,
-                "followRedirects": false
-              },
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{base_url}}/tx/v1/sub-account/:handle/smtp-password",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "tx",
-                    "v1",
-                    "sub-account",
-                    ":handle",
-                    "smtp-password"
-                  ],
-                  "variable": [
-                    {
-                      "key": "handle",
-                      "value": "validhandle123"
+                      "value": "acme"
                     }
                   ]
                 }
@@ -828,8 +746,8 @@
             {
               "name": "Retrieve Sub-account SMTP Passwords",
               "protocolProfileBehavior": {
-                "strictSSL": true,
-                "followRedirects": false
+                "followRedirects": false,
+                "strictSSL": true
               },
               "request": {
                 "method": "GET",
@@ -849,7 +767,7 @@
                   "variable": [
                     {
                       "key": "handle",
-                      "value": "validhandle123"
+                      "value": "acme"
                     }
                   ]
                 }
@@ -1059,8 +977,8 @@
         {
           "name": "Delete Sub-account",
           "protocolProfileBehavior": {
-            "strictSSL": true,
-            "followRedirects": false
+            "followRedirects": false,
+            "strictSSL": true
           },
           "request": {
             "method": "DELETE",
@@ -1079,7 +997,7 @@
               "variable": [
                 {
                   "key": "handle",
-                  "value": "validhandle123"
+                  "value": "acme"
                 }
               ]
             }
@@ -1089,8 +1007,8 @@
         {
           "name": "Activate Sub-account",
           "protocolProfileBehavior": {
-            "strictSSL": true,
-            "followRedirects": false
+            "followRedirects": false,
+            "strictSSL": true
           },
           "request": {
             "method": "POST",
@@ -1110,7 +1028,7 @@
               "variable": [
                 {
                   "key": "handle",
-                  "value": ""
+                  "value": "acme"
                 }
               ]
             }
@@ -1346,15 +1264,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "{{base_url}}/tx/v1/metrics/senders/:sender_type",
               "host": [
