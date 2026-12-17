@@ -1501,21 +1501,12 @@
         {
           "name": "Validate Enrolled Webhook",
           "protocolProfileBehavior": {
-            "strictSSL": true,
-            "followRedirects": false
+            "followRedirects": false,
+            "strictSSL": true
           },
           "request": {
             "method": "POST",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "{{base_url}}/tx/v1/webhook/validate",
               "host": [
@@ -1681,14 +1672,14 @@
         {
           "name": "Retrieve Webhook Batches",
           "protocolProfileBehavior": {
-            "strictSSL": true,
-            "followRedirects": false
+            "followRedirects": false,
+            "strictSSL": true
           },
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{base_url}}/tx/v1/webhook-batch?statuses=2xx",
+              "raw": "{{base_url}}/tx/v1/webhook-batch",
               "host": [
                 "{{base_url}}"
               ],
@@ -1700,7 +1691,23 @@
               "query": [
                 {
                   "key": "statuses",
-                  "value": "2xx"
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "created_after",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "created_before",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
                 }
               ]
             }
